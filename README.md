@@ -153,7 +153,7 @@ A lista forrása: `https://cdn.foxpost.hu/foxplus.json` (nyilvános, bejelentkez
 
 ## Star History
 
-<a href="https://github.com/opencue/medusa-foxpost/stargazers">
+<a href="https://www.star-history.com/?repos=opencue%2Fmedusa-foxpost&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-foxpost&amp;type=Date&amp;theme=dark">
     <img alt="GitHub Star History for opencue/medusa-foxpost" src="https://api.star-history.com/svg?repos=opencue/medusa-foxpost&amp;type=Date">
