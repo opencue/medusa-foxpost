@@ -14,13 +14,22 @@ Medusa v2 fulfillment provider for **FOXPOST** (Hungary) — APM (parcel locker)
 
 ## Installation
 
+The `@opencue/medusa-foxpost` package is not published to the public npm registry. Build it from this repository and install the generated tarball.
+Use Node.js 22 for the build.
+
 ```bash
-npm install @opencue/medusa-foxpost
-# or
-yarn add @opencue/medusa-foxpost
-# or
-pnpm add @opencue/medusa-foxpost
+# Outside your Medusa project
+git clone https://github.com/opencue/medusa-foxpost.git
+cd medusa-foxpost
+npm ci
+npm run build
+npm pack --ignore-scripts
+
+# In your Medusa backend
+npm install /path/to/medusa-foxpost/opencue-medusa-foxpost-0.1.0.tgz
 ```
+
+If the version changes, use the filename printed by `npm pack`. Keep the tarball available to your deployment or publish it to your own registry for CI.
 
 ## Configuration
 
@@ -54,7 +63,7 @@ export default defineConfig({
 | `FOXPOST_USERNAME` | Yes | — | Foxpost WebAPI username |
 | `FOXPOST_PASSWORD` | Yes | — | Foxpost WebAPI password |
 | `FOXPOST_API_KEY` | Yes | — | Foxpost API key header value |
-| `FOXPOST_API_BASE_URL` | No | `https://webapi.foxpost.hu` | Override API base URL (sandbox: `https://sandbox.foxpost.hu`) |
+| `FOXPOST_API_BASE_URL` | No | `https://webapi.foxpost.hu` | Host only; the client adds `/api` (sandbox: `https://webapi-test.foxpost.hu`) |
 | `FOXPOST_DEFAULT_SIZE` | No | `s` | Default parcel size: `xs\|s\|m\|l\|xl` |
 | `FOXPOST_API_TIMEOUT_MS` | No | `15000` | HTTP timeout in milliseconds |
 | `FOXPOST_AUTO_CREATE` | No | `false` | Set `true` to actually create parcels — see safety gate below |
@@ -63,13 +72,11 @@ export default defineConfig({
 
 ## Sandbox vs live
 
-Foxpost provides a sandbox environment. Use `FOXPOST_API_BASE_URL=https://sandbox.foxpost.hu` during development.
+Use `FOXPOST_API_BASE_URL=https://webapi-test.foxpost.hu` and separate sandbox credentials from [FOXPOST](https://foxpost.hu/uzleti-partnereknek/integracios-segedlet/webapi-integracio). Do not append `/api` to the host.
 
 ## autoCreate safety gate
 
-By default (`FOXPOST_AUTO_CREATE=false`) the provider builds and logs the parcel payload but does **not** call the Foxpost API. No parcels are created, no costs are incurred.
-
-Set `FOXPOST_AUTO_CREATE=true` only in production after verifying your credentials and address data with the sandbox.
+Keep `FOXPOST_AUTO_CREATE=false` for the first local check: the provider does not submit parcels or cancel them. Enable it in staging only after configuring the sandbox host and credentials if you want to test actual parcel requests there.
 
 The same gate controls cancellation: if a parcel was never submitted, the cancel call is also skipped.
 
@@ -94,9 +101,7 @@ export async function GET(_req: MedusaRequest, res: MedusaResponse) {
 
 ### Telepítés
 
-```bash
-npm install @opencue/medusa-foxpost
-```
+Kövesse a [forrásból telepítés lépéseit](#installation), majd a létrehozott `.tgz` fájlt telepítse a Medusa backendbe.
 
 ### Beállítás (`medusa-config.ts`)
 
@@ -120,7 +125,7 @@ modules: [
 | `FOXPOST_USERNAME` | Igen | Foxpost WebAPI felhasználónév |
 | `FOXPOST_PASSWORD` | Igen | Foxpost WebAPI jelszó |
 | `FOXPOST_API_KEY` | Igen | Foxpost API kulcs fejléc értéke |
-| `FOXPOST_API_BASE_URL` | Nem | Alap URL felülírása (sandbox: `https://sandbox.foxpost.hu`) |
+| `FOXPOST_API_BASE_URL` | Nem | Tesztkörnyezet: `https://webapi-test.foxpost.hu` (`/api` nélkül) |
 | `FOXPOST_DEFAULT_SIZE` | Nem | Alapértelmezett csomag méret: `xs\|s\|m\|l\|xl` (alapért.: `s`) |
 | `FOXPOST_AUTO_CREATE` | Nem | `true` = ténylegesen feladja a csomagot (alapért.: `false`) |
 | `FOXPOST_PRICE_APM` | Nem | Csomagautomata szállítási díj (Ft, pl. `1145`) |
@@ -128,7 +133,7 @@ modules: [
 
 ### autoCreate biztonsági kapu
 
-Alapértelmezés szerint (`FOXPOST_AUTO_CREATE=false`) a provider összeállítja és naplózza a csomag adatait, de **nem hívja meg a Foxpost API-t**. Élesítés előtt teszteld a sandbox URL-lel, majd állítsd `true`-ra éles környezetben.
+Alapértelmezés szerint (`FOXPOST_AUTO_CREATE=false`) a szolgáltató nem ad fel és nem töröl csomagot. Tesztfeladás előtt állítsa be a tesztkörnyezet címét és a hozzá tartozó külön hitelesítő adatokat.
 
 ### APM lista
 
