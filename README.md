@@ -150,3 +150,12 @@ export async function GET(_req, res) {
 ```
 
 A lista forrása: `https://cdn.foxpost.hu/foxplus.json` (nyilvános, bejelentkezés nélkül). A plugin 15 percig gyorsítótárazza.
+
+## Star History
+
+<a href="https://github.com/opencue/medusa-foxpost/stargazers">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-foxpost&amp;type=Date&amp;theme=dark">
+    <img alt="GitHub Star History for opencue/medusa-foxpost" src="https://api.star-history.com/svg?repos=opencue/medusa-foxpost&amp;type=Date">
+  </picture>
+</a>
